@@ -1,12 +1,12 @@
 class ConfigurationClass:
     _instance = None
 
-    def __new__(cls, *arg, **kwargs):
+    def __new__(cls, *args, **kwargs):
         if not cls._instance:
             cls._instance = super(
                 ConfigurationClass,
                 cls
-            ).__new__(cls, *arg, **kwargs)
+            ).__new__(cls, *args, **kwargs)
             cls._instance._load_config()
         return cls._instance
 
