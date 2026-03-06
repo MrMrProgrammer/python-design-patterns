@@ -5,11 +5,11 @@ class Pizza:
         self.toppings = []
 
     def __repr__(self):
-        return f"<Pizza size={self.size} crust={self.crust} toppings={self.toppings} />"
-    
+        return f"<Pizza {self.size=}, {self.crust=}, {self.toppings=} />"
+
     def __str__(self):
         return repr(self)
-    
+
 
 class PizzaBuilder:
     def __init__(self):
@@ -21,15 +21,15 @@ class PizzaBuilder:
 
         self.pizza.size = size
         return self
-    
+
     def set_crust(self, crust) -> "PizzaBuilder":
         self.pizza.crust = crust
         return self
-    
+
     def add_toppings(self, topping) -> "PizzaBuilder":
         self.pizza.toppings.append(topping)
         return self
-    
+
     def build(self):
         return self.pizza
 

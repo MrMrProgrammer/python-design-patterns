@@ -12,13 +12,13 @@ class CacheManager:
 
     def _initialize_cache(self):
         self.cache = {}
-    
+
     def set(self, key, value):
         self.cache[key] = value
 
     def get(self, key):
         return self.cache.get(key)
-    
+
     def clear(self):
         self.cache.clear()
 

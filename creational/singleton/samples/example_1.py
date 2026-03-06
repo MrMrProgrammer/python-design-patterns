@@ -17,10 +17,10 @@ class ConfigurationClass:
             "database_host": "localhost",
             "database_port": "2701"
         }
-    
+
     def get_setting(self, key):
         return self.settings.get(key, None)
-    
+
 
 config_1 = ConfigurationClass()
 config_2 = ConfigurationClass()

@@ -8,7 +8,8 @@ class SingletonClass:
         if not SingletonClass._instance:
             SingletonClass._instance = super(SingletonClass, cls).__new__(cls)
         return SingletonClass._instance
-    
+
+
 instance_1 = SingletonClass()
 instance_2 = SingletonClass()
 instance_3 = SingletonClass()

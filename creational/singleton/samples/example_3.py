@@ -6,10 +6,13 @@ class DatabaseConnectionPool:
 
     def __new__(cls, *args, **kwargs):
         if not cls._instance:
-            cls._instance = super(DatabaseConnectionPool, cls).__new__(cls, *args, **kwargs)
+            cls._instance = super(
+                DatabaseConnectionPool,
+                cls
+            ).__new__(cls, *args, **kwargs)
             cls._instance._initialize_pool()
         return cls._instance
-    
+
     def _initialize_pool(self):
         self.connections = []
 
@@ -21,10 +24,10 @@ class DatabaseConnectionPool:
         if not self.connections:
             raise Exception("There is no connection in the pool")
         return self.connections.pop()
-    
+
     def release_connection(self, conn):
         self.connections.append(conn)
-    
+
 
 pool_1 = DatabaseConnectionPool()
 pool_2 = DatabaseConnectionPool()

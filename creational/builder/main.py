@@ -2,6 +2,7 @@ from abc import ABC, abstractmethod
 
 # region product
 
+
 class Enemy:
     def __init__(self):
         self.type = ""
@@ -9,13 +10,14 @@ class Enemy:
         self.attack_power = 0
         self.armor = 0
         self.special_abilities = []
-    
+
     def __str__(self) -> str:
         return (
             f"Enemy(type={self.type}, health={self.health}, "
             f"attack_power={self.attack_power}, armor={self.armor}, "
             f"special_abilities={self.special_abilities}"
         )
+
 
 # endregion
 
@@ -25,31 +27,35 @@ class EnemyBuilder(ABC):
 
     @abstractmethod
     def set_type(self, enemy_type: str) -> "EnemyBuilder":
-        raise NotImplemented
+        raise NotImplementedError
 
     @abstractmethod
     def set_health(self, enemy_health: int) -> "EnemyBuilder":
-        raise NotImplemented
+        raise NotImplementedError
 
     @abstractmethod
     def set_attack_power(self, enemy_attack_power: int) -> "EnemyBuilder":
-        raise NotImplemented
+        raise NotImplementedError
 
     @abstractmethod
     def set_armor(self, enemy_armor: int) -> "EnemyBuilder":
-        raise NotImplemented
+        raise NotImplementedError
 
     @abstractmethod
-    def add_special_ability(self, enemy_special_ability: str) -> "EnemyBuilder":
-        raise NotImplemented
+    def add_special_ability(
+        self,
+        enemy_special_ability: str
+    ) -> "EnemyBuilder":
+        raise NotImplementedError
 
     @abstractmethod
     def build(self) -> Enemy:
-        raise NotImplemented
+        raise NotImplementedError
 
 # endregion
 
 # region concrete builder
+
 
 class ConcreteEnemyBuilder(EnemyBuilder):
 
@@ -72,13 +78,17 @@ class ConcreteEnemyBuilder(EnemyBuilder):
         self.enemy.armor = enemy_armor
         return self
 
-    def add_special_ability(self, enemy_special_ability: str) -> "EnemyBuilder":
+    def add_special_ability(
+        self,
+        enemy_special_ability: str
+    ) -> "EnemyBuilder":
         if enemy_special_ability not in self.enemy.special_abilities:
             self.enemy.special_abilities.append(enemy_special_ability)
         return self
 
     def build(self) -> Enemy:
         return self.enemy
+
 
 # endregion
 
@@ -114,6 +124,7 @@ class EnemyDirector:
 
 # region client
 
+
 if __name__ == "__main__":
     builder = ConcreteEnemyBuilder()
     director = EnemyDirector(builder)
@@ -123,5 +134,6 @@ if __name__ == "__main__":
 
     warrior = director.construct_warrior()
     print(warrior)
+
 
 # endregion

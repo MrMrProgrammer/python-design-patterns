@@ -8,7 +8,7 @@ class BorgSingletonClass:
         obj = super(BorgSingletonClass, cls).__new__(cls)
         obj.__dict__ = cls._shared_state
         return obj
-    
+
 
 class ChildBorgSingletonClass(BorgSingletonClass):
     pass
