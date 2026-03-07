@@ -1,10 +1,17 @@
 from abc import ABC, abstractmethod
 
+# region Vehicle Abstract Class
+
 
 class Vehicle(ABC):
     @abstractmethod
     def move(self):
         raise NotImplementedError
+
+
+# endregion
+
+# region Vehicles
 
 
 class Car(Vehicle):
@@ -22,10 +29,20 @@ class Motorcycle(Vehicle):
         print("motorcycle is moving ...")
 
 
+# endregion
+
+# region Vehicle Abstract Class
+
+
 class VehicleFactory(ABC):
     @abstractmethod
     def create_vehicle(self) -> Vehicle:
         raise NotImplementedError
+
+
+# endregion
+
+# region Vehicle Factories
 
 
 class CarFactory(VehicleFactory):
@@ -43,6 +60,11 @@ class MotorcycleFactory(VehicleFactory):
         return Motorcycle()
 
 
+# endregion
+
+# region Get Vehicle Factory
+
+
 def get_vehicle_factory(vehicle_type: str) -> "VehicleFactory":
     factories = {
         "car": CarFactory,
@@ -56,7 +78,15 @@ def get_vehicle_factory(vehicle_type: str) -> "VehicleFactory":
     raise ValueError("Your desired vehicle factory not found")
 
 
+# endregion
+
+# region Client Code
+
+
 if __name__ == "__main__":
     Vehicle_factory = get_vehicle_factory("truck")
     vehicle = Vehicle_factory.create_vehicle()
     vehicle.move()
+
+
+# endregion
