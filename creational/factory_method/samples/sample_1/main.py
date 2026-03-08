@@ -1,3 +1,5 @@
+# run: python -m creational.factory_method.samples.sample_1.main
+
 from creational.factory_method.samples.sample_1.factories import \
     get_sender_factory
 
