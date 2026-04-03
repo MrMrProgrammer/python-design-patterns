@@ -6,7 +6,7 @@ from typing import Any
 
 class Expression(ABC):
     @abstractmethod
-    def interpret(self, value: Any):
+    def interpret(self, context: Any):
         raise NotImplementedError
 
 
@@ -16,11 +16,11 @@ class Expression(ABC):
 
 
 class Number(Expression):
-    def __init__(self, value) -> None:
-        self.value = value
+    def __init__(self, context) -> None:
+        self.context = context
 
-    def interpret(self, value: Any):
-        return self.value
+    def interpret(self, context: Any):
+        return self.context
 
 
 # endregion
@@ -29,7 +29,7 @@ class Number(Expression):
 
 
 class Add(Expression):
-    def __init__(self, left: Number, right: Number):
+    def __init__(self, left: Expression, right: Expression):
         self.left = left
         self.right = right
 
@@ -38,7 +38,7 @@ class Add(Expression):
 
 
 class Subtract(Expression):
-    def __init__(self, left: Number, right: Number):
+    def __init__(self, left: Expression, right: Expression):
         self.left = left
         self.right = right
 
