@@ -1,6 +1,6 @@
 from abc import ABC, abstractmethod
 
-# region
+# region state
 
 
 class TrafficLightState(ABC):
@@ -11,7 +11,7 @@ class TrafficLightState(ABC):
 
 # endregion
 
-# region
+# region concrete states
 
 
 class RedLight(TrafficLightState):
@@ -34,7 +34,7 @@ class YellowLight(TrafficLightState):
 
 # endregion
 
-# region
+# region context
 
 
 class TrafficLight:
